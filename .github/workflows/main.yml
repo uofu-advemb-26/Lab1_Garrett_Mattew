@@ -50,7 +50,5 @@ jobs:
             test ! -f main.o
             test ! -f main.i
             test ! -f main.s
-            cat /etc/os-release
-            ls -a
-            test ! -f firmware.elf
+            cat /etc/os-release && ls -a && test ! -f firmware.elf
 
