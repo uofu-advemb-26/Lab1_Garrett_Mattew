@@ -33,13 +33,14 @@ jobs:
             make hello.txt
             test -f hello.txt
 
-#      - name: Test Compile
-#        shell: bash
-#        working-directory: ${{github.workspace}}/source
-#        run: |
-#            test ! -f firmware.elf
+      - name: Test Compile
+        shell: bash
+        working-directory: ${{github.workspace}}/source
+        run: |
+            test ! -f firmware.elf
 #            PICO_TOOLCHAIN_PATH=${{ steps.arm-none-eabi-gcc-action.outputs.path }}/.. make
-#            test -f firmware.elf
+            PICO_TOOLCHAIN_PATH=${{ steps.arm-none-eabi-gcc-action.outputs.path }} make
+            test -f firmware.elf
 
       - name: Test Clean
         shell: bash
