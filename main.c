@@ -1,8 +1,8 @@
-#include "second.c"
+int second_func(int param);
 
 int main(void) {
     // cool comment here
-		//second(2);
+		second_func(2);
     while(1);
     return 0;
 }

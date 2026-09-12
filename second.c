@@ -1,3 +1,3 @@
-int second(int param) {
+int second_func(int param) {
 	return param * param;
 }

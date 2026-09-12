@@ -1,8 +1,15 @@
 PICO_TOOLCHAIN_PATH?=/usr/bin
 CPP=$(PICO_TOOLCHAIN_PATH)/arm-none-eabi-cpp
+CC=$(PICO_TOOLCHAIN_PATH)/arm-none-eabi-gcc                               
+AS=$(PICO_TOOLCHAIN_PATH)/arm-none-eabi-as
+LD=$(PICO_TOOLCHAIN_PATH)/arm-none-eabi-ld
+SRC=main.c second.c
+OBJS=$(patsubst %.c,%.o,$(SRC))
 
-main.s: main.c
-	$(CC) -S main.c
+all: firmware.elf
+
+#main.s: main.c
+#	$(CC) -S main.c
 
 %.s: %.c
 	$(CC) -S $<
@@ -10,10 +17,13 @@ main.s: main.c
 %.o: %.s
 	$(AS) $< -o $@
 
+firmware.elf: $(OBJS)
+	$(LD) -o $@ $^
+
 hello.txt:
 	echo "hello world!" > hello.txt
 
 clean:
-	rm -f main.s main.i hello.txt *.o
+	rm -f main.s main.i hello.txt *.o firmware.elf
 
-.PHONY: clean
+.PHONY: clean all
