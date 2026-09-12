@@ -7,14 +7,11 @@ main.i: main.c
 main.s: main.i
 	$(CC) -S main.i
 
-main.o: main.s
-	$(AS) main.s -o main.o
+%.s: %.c
+	$(CC) -S $<
 
-second.s: second.c
-	$(CC) -S second.c
-
-second.o: second.s
-	$(AS) second.s -o second.o
+%.o: %.s
+	$(AS) $< -o $@
 
 hello.txt:
 	echo "hello world!" > hello.txt
